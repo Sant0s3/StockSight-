@@ -1,0 +1,56 @@
+{
+    "development_cutoff": "2023-06-01",
+    "random_state": 42,
+    "feature_columns": [
+        "log_mean",
+        "cv",
+        "zero_share",
+        "trend_pct_per_year",
+        "seasonal_strength"
+    ],
+    "selected_k_for_initial_profile": 2,
+    "series_count": 30,
+    "history_months_distribution": {
+        "12": 5,
+        "54": 25
+    },
+    "cluster_evaluation": [
+        {
+            "k": 2,
+            "silhouette": 0.7655238322214654,
+            "stability_ari_mean": 1.0,
+            "stability_ari_min": 1.0
+        },
+        {
+            "k": 3,
+            "silhouette": 0.7895315063381564,
+            "stability_ari_mean": 1.0,
+            "stability_ari_min": 1.0
+        },
+        {
+            "k": 4,
+            "silhouette": 0.5148373705193287,
+            "stability_ari_mean": 1.0,
+            "stability_ari_min": 1.0
+        },
+        {
+            "k": 5,
+            "silhouette": 0.4975665389388713,
+            "stability_ari_mean": 1.0,
+            "stability_ari_min": 1.0
+        },
+        {
+            "k": 6,
+            "silhouette": 0.3725344467603882,
+            "stability_ari_mean": 0.8280897097167965,
+            "stability_ari_min": 0.5492344757907827
+        }
+    ],
+    "notes": [
+        "Only development observations through 2023-06 were used.",
+        "The final six-month holdout was excluded.",
+        "Trend is unavailable for series with fewer than 24 observations.",
+        "Missing feature values were median-imputed using development series.",
+        "Cluster assignments are exploratory and require business interpretation."
+    ]
+}

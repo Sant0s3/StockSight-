@@ -1,0 +1,47 @@
+{
+    "model": "SARIMA",
+    "selected_series": [
+        {
+            "store": "Store_01",
+            "item": "Item_01"
+        },
+        {
+            "store": "Store_03",
+            "item": "Item_03"
+        },
+        {
+            "store": "Store_05",
+            "item": "Item_04"
+        },
+        {
+            "store": "Store_01",
+            "item": "Item_05"
+        },
+        {
+            "store": "Store_03",
+            "item": "Item_05"
+        },
+        {
+            "store": "Store_05",
+            "item": "Item_05"
+        }
+    ],
+    "folds": 3,
+    "horizon": 6,
+    "seasonal_period": 12,
+    "candidate_models_per_series_fold": 16,
+    "final_holdout_used": false,
+    "prediction_rows": 108,
+    "metric_rows": 18,
+    "diagnostic_rows": 18,
+    "interval_level": 0.8,
+    "notes": [
+        "ADF tests provide a heuristic for d and D.",
+        "ACF and PACF diagnostics are recorded for each training window.",
+        "Candidate orders are compared using training-only AIC.",
+        "Ljung-Box tests are used to check residual autocorrelation.",
+        "SARIMA prediction intervals are obtained from statsmodels.",
+        "Negative demand forecasts and interval bounds are clipped to zero.",
+        "The final six-month holdout was not used."
+    ]
+}

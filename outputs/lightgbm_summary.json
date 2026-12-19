@@ -1,0 +1,44 @@
+{
+    "model": "LightGBM pooled global model",
+    "target_strategies": [
+        "level",
+        "yoy_change"
+    ],
+    "lags": [
+        1,
+        2,
+        3,
+        6,
+        12
+    ],
+    "rolling_windows": [
+        3,
+        6,
+        12
+    ],
+    "minimum_history_for_model": 24,
+    "horizon": 6,
+    "recursive_forecasting": true,
+    "final_holdout_used": false,
+    "prediction_rows": 960,
+    "metric_rows": 160,
+    "training_rows": {
+        "fold_1_level": 600,
+        "fold_1_yoy_change": 600,
+        "fold_2_level": 750,
+        "fold_2_yoy_change": 750,
+        "fold_3_level": 900,
+        "fold_3_yoy_change": 900
+    },
+    "notes": [
+        "Pooled model trained across store-item series.",
+        "Features use only historical observations before each target month.",
+        "Rolling statistics are shifted and exclude the target month.",
+        "The six-month forecast is recursive.",
+        "Predicted values are appended to history; actual validation values are not used.",
+        "Level and year-over-year change strategies are evaluated separately.",
+        "Series with 12 to 23 months use seasonal naive fallback.",
+        "Series with fewer than 12 months use naive fallback.",
+        "The final holdout was excluded."
+    ]
+}

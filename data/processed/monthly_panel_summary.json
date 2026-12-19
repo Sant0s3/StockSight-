@@ -1,0 +1,20 @@
+{
+    "daily_input_rows": 48395,
+    "daily_unique_dates": 1826,
+    "monthly_panel_rows": 1800,
+    "number_of_stores": 5,
+    "number_of_items": 6,
+    "number_of_series": 30,
+    "monthly_periods": 60,
+    "active_month_observations": 1590,
+    "complete_active_months": 1590,
+    "pre_launch_months": 210,
+    "incomplete_active_months": 0,
+    "incomplete_daily_series": 0,
+    "zero_sales_months": 78,
+    "total_observed_units": 211863,
+    "monthly_date_start": "2019-01-01",
+    "monthly_date_end": "2023-12-01",
+    "late_launch_item": "Item_06",
+    "late_launch_date": "2022-07-01"
+}

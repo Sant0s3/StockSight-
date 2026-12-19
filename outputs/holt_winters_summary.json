@@ -1,0 +1,43 @@
+{
+    "model": "Holt-Winters additive",
+    "trend": "additive",
+    "damped_trend": true,
+    "seasonality": "additive",
+    "seasonal_periods": 12,
+    "minimum_history_for_holt_winters": 24,
+    "horizon": 6,
+    "final_holdout_used": false,
+    "forecast_rows": 480,
+    "metric_rows": 80,
+    "method_usage": [
+        {
+            "fold": 1,
+            "method_used": "holt_winters",
+            "count": 25
+        },
+        {
+            "fold": 2,
+            "method_used": "holt_winters",
+            "count": 25
+        },
+        {
+            "fold": 3,
+            "method_used": "holt_winters",
+            "count": 25
+        },
+        {
+            "fold": 3,
+            "method_used": "naive_fallback",
+            "count": 5
+        }
+    ],
+    "notes": [
+        "Only development data was used.",
+        "The final holdout was excluded.",
+        "Additive seasonality was used.",
+        "The trend was damped.",
+        "Forecasts were clipped at zero.",
+        "Series with less than 24 observations used a fallback.",
+        "Model fitting failures also used a fallback."
+    ]
+}

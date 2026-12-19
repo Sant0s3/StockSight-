@@ -1,0 +1,55 @@
+{
+    "folds": [
+        {
+            "fold": 1,
+            "train_end": "2021-12-01",
+            "validation_start": "2022-01-01",
+            "validation_end": "2022-06-01",
+            "eligible_series": 25,
+            "short_history_series": 0,
+            "seasonal_naive_series": 25,
+            "excluded_series": 5
+        },
+        {
+            "fold": 2,
+            "train_end": "2022-06-01",
+            "validation_start": "2022-07-01",
+            "validation_end": "2022-12-01",
+            "eligible_series": 25,
+            "short_history_series": 0,
+            "seasonal_naive_series": 25,
+            "excluded_series": 5
+        },
+        {
+            "fold": 3,
+            "train_end": "2022-12-01",
+            "validation_start": "2023-01-01",
+            "validation_end": "2023-06-01",
+            "eligible_series": 30,
+            "short_history_series": 5,
+            "seasonal_naive_series": 25,
+            "excluded_series": 0
+        }
+    ],
+    "horizon_months": 6,
+    "short_history_threshold_months": 12,
+    "final_holdout_start": "2023-07-01",
+    "final_holdout_used": false,
+    "prediction_rows": 930,
+    "metric_rows": 155,
+    "exclusion_rows": 10,
+    "methods": [
+        "naive",
+        "seasonal_naive"
+    ],
+    "notes": [
+        "All folds use expanding training windows.",
+        "Naive forecasts repeat the final observed training value.",
+        "Seasonal naive forecasts repeat the corresponding month from the previous year.",
+        "Seasonal naive is unavailable when fewer than 12 training observations exist.",
+        "Series with no history at the forecast origin are excluded.",
+        "Short-history series are flagged.",
+        "All forecasts use six months and do not access validation actuals.",
+        "The final July-December 2023 holdout is excluded."
+    ]
+}

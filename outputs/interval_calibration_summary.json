@@ -1,0 +1,48 @@
+{
+    "interval_level": 0.8,
+    "empirical_error_quantiles": [
+        0.1,
+        0.9
+    ],
+    "minimum_calibration_samples": 20,
+    "error_definition": "actual minus forecast",
+    "calibration_policy": "Only earlier out-of-fold residuals are used when evaluating a backtest fold.",
+    "fold_policy": {
+        "fold_1": "Empirical intervals unavailable because no earlier OOF calibration errors exist.",
+        "fold_2": "Uses fold 1 calibration errors only.",
+        "fold_3": "Uses fold 1 and fold 2 calibration errors.",
+        "future_holdout": "Uses all development folds for calibration."
+    },
+    "pooling_hierarchy": [
+        "method + cluster + horizon",
+        "method + cluster across all horizons",
+        "method across clusters for the same horizon",
+        "method across all clusters and horizons"
+    ],
+    "fallback_calibration": {
+        "holt_winters": {
+            "holt_winters": "holt_winters",
+            "seasonal_naive_fallback": "seasonal_naive",
+            "naive_fallback": "naive"
+        },
+        "lightgbm": {
+            "lightgbm": "corresponding LightGBM strategy",
+            "seasonal_naive_fallback": "seasonal_naive",
+            "naive_fallback": "naive"
+        }
+    },
+    "sarima": "Uses Statsmodels model-based 80% prediction intervals.",
+    "prediction_rows": 2478,
+    "calibration_error_rows": 2280,
+    "final_holdout_used": false,
+    "notes": [
+        "Empirical intervals use asymmetric 10th and 90th error quantiles.",
+        "Only genuine fitted-model OOF predictions contribute to model-specific residual pools.",
+        "Fallback predictions use corresponding baseline residuals.",
+        "Intervals are clipped at zero because demand cannot be negative.",
+        "Coverage and mean width are reported separately.",
+        "Sparse groups are pooled according to the documented hierarchy.",
+        "Fold 1 is excluded from empirical backtest coverage.",
+        "Calibration residuals are pooled across series and may not be independent."
+    ]
+}

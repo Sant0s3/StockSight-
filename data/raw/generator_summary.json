@@ -1,0 +1,18 @@
+{
+    "seed": 42,
+    "start_date": "2019-01-01",
+    "end_date": "2023-12-31",
+    "launch_date": "2022-07-01",
+    "stores": 5,
+    "items": 6,
+    "store_item_series": 30,
+    "daily_rows": 48395,
+    "unique_dates": 1826,
+    "total_units": 211863,
+    "zero_unit_days": 10204,
+    "low_volume_item": "Item_05",
+    "low_volume_zero_sales_months": 78,
+    "late_launch_item": "Item_06",
+    "late_launch_observations": 2745,
+    "monthly_observations": 1590
+}

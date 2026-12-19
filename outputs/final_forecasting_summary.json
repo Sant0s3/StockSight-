@@ -1,0 +1,46 @@
+{
+    "champion": "champion_holt_winters",
+    "champion_policy": {
+        "minimum_history_for_holt_winters": 24,
+        "holt_winters": "Additive trend, additive seasonality, damped trend, seasonal period 12.",
+        "history_12_to_23_months": "Seasonal-naive fallback.",
+        "history_below_12_months": "Naive fallback.",
+        "model_fit_failure": "Use seasonal-naive fallback when possible; otherwise naive fallback."
+    },
+    "selection_basis": "Development backtest only. Holt-Winters outperformed seasonal naive across all three folds in both clusters.",
+    "holdout": {
+        "forecast_origin": "2023-06-01",
+        "start": "2023-07-01",
+        "end": "2023-12-01",
+        "forecast_rows": 360,
+        "metric_rows": 60,
+        "methods": [
+            "champion_holt_winters",
+            "seasonal_naive"
+        ],
+        "actuals_used_for_model_fitting": false
+    },
+    "future": {
+        "forecast_origin": "2023-12-01",
+        "start": "2024-01-01",
+        "end": "2024-06-01",
+        "forecast_rows": 180,
+        "series_count": 30
+    },
+    "interval_calibration": {
+        "level": 0.8,
+        "method": "Empirical out-of-fold residual quantiles.",
+        "calibration_folds": [
+            1,
+            2,
+            3
+        ],
+        "holdout_actuals_used_for_calibration": false,
+        "future_actuals_used": false
+    },
+    "files": {
+        "holdout_results": "outputs\\holdout_results.csv",
+        "holdout_metrics": "outputs\\holdout_metrics.csv",
+        "future_forecast": "outputs\\forecast_future.csv"
+    }
+}
